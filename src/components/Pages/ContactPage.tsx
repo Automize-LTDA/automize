@@ -63,6 +63,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onBackToHome }) => {
     setTimeout(() => {
       setStatus("success");
 
+      console.log("[ContactPage] handleSubmit triggered message generation");
       const lines: string[] = [
         `${icons.robot} *AUTOMIZE CHATBOT — NOVO CONTATO* ${icons.robot}`,
         "",
@@ -82,8 +83,10 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onBackToHome }) => {
         "",
         `${icons.calendar} *Enviado em:* ${new Date().toLocaleDateString("pt-BR")}`
       ];
+      console.log("[ContactPage] lines array populated. Has corrupted?", lines.join("\n").includes("\uFFFD"));
 
       const mensagem = lines.join("\n");
+      console.log("[ContactPage] merged message:", mensagem, "Has corrupted?", mensagem.includes("\uFFFD"));
 
       // Detecta se a mensagem já está corrompida.
       if (mensagem.includes("\uFFFD")) {
@@ -93,6 +96,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onBackToHome }) => {
 
       const url = new URL("https://wa.me/5581999374666");
       url.searchParams.set("text", mensagem);
+      console.log("[ContactPage] final URL searchParams text:", url.searchParams.get("text"), "Has corrupted?", url.searchParams.get("text")?.includes("\uFFFD"));
 
       window.open(url.toString(), "_blank", "noopener,noreferrer");
 

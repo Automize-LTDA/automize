@@ -307,9 +307,12 @@ export const PricingPage: React.FC<PricingPageProps> = ({ onBackToHome }) => {
   };
 
   const handleWhatsAppShare = () => {
+    console.log("[PricingPage] handleWhatsAppShare started");
+
     const integrationsText = selectedIntegrations.length > 0
       ? selectedIntegrations.map(id => INTEGRATIONS.find(i => i.id === id)?.name).join(", ")
       : "Nenhuma";
+    console.log("[PricingPage] integrationsText:", integrationsText, "Has corrupted?", integrationsText.includes("\uFFFD"));
 
     const lines: string[] = [];
 
@@ -322,6 +325,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({ onBackToHome }) => {
         `• *WhatsApp:* ${formState.whatsapp}`,
         ""
       );
+      console.log("[PricingPage] lead details lines added. Has corrupted?", lines.join("\n").includes("\uFFFD"));
     }
 
     lines.push(
@@ -344,8 +348,10 @@ export const PricingPage: React.FC<PricingPageProps> = ({ onBackToHome }) => {
       "",
       `${icons.calendar} *Simulado em:* ${new Date().toLocaleDateString("pt-BR")}`
     );
+    console.log("[PricingPage] full lines array populated. Has corrupted?", lines.join("\n").includes("\uFFFD"));
 
     const mensagem = lines.join("\n");
+    console.log("[PricingPage] final merged message:", mensagem, "Has corrupted?", mensagem.includes("\uFFFD"));
 
     // Detecta se a mensagem já está corrompida.
     if (mensagem.includes("\uFFFD")) {
@@ -355,6 +361,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({ onBackToHome }) => {
 
     const url = new URL("https://wa.me/5581999374666");
     url.searchParams.set("text", mensagem);
+    console.log("[PricingPage] final URL searchParams text:", url.searchParams.get("text"), "Has corrupted?", url.searchParams.get("text")?.includes("\uFFFD"));
 
     window.open(url.toString(), "_blank", "noopener,noreferrer");
   };
