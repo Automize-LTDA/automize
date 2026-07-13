@@ -1,17 +1,17 @@
 import React, { useState, useEffect } from "react";
-import { 
-  ArrowLeft, 
-  Check, 
-  Smartphone, 
-  Laptop, 
-  Server, 
-  Database, 
-  Shield, 
-  Zap, 
-  MessageSquare, 
-  Clock, 
-  DollarSign, 
-  FileText, 
+import {
+  ArrowLeft,
+  Check,
+  Smartphone,
+  Laptop,
+  Server,
+  Database,
+  Shield,
+  Zap,
+  MessageSquare,
+  Clock,
+  DollarSign,
+  FileText,
   Info,
   Sparkles,
   ChevronRight,
@@ -216,10 +216,10 @@ export const PricingPage: React.FC<PricingPageProps> = ({ onBackToHome }) => {
   const [selectedIntegrations, setSelectedIntegrations] = useState<string[]>([]);
   const [isUrgent, setIsUrgent] = useState<boolean>(false);
   const [selectedSupport, setSelectedSupport] = useState<string>("basico");
-  
+
   // Navigation within pricing page (Configurator vs Contact form)
   const [isSubmittingContact, setIsSubmittingContact] = useState<boolean>(false);
-  
+
   // Contact Form Fields
   const [formState, setFormState] = useState({
     nome: "",
@@ -294,37 +294,24 @@ export const PricingPage: React.FC<PricingPageProps> = ({ onBackToHome }) => {
       ? selectedIntegrations.map(id => INTEGRATIONS.find(i => i.id === id)?.name).join(", ")
       : "Nenhuma";
 
-    const robot = String.fromCodePoint(0x1F916);
-    const folder = String.fromCodePoint(0x1F4C1);
-    const page = String.fromCodePoint(0x1F4C4);
-    const gear = String.fromCodePoint(0x2699) + String.fromCodePoint(0xFE0F);
-    const bolt = String.fromCodePoint(0x26A1);
-    const rocket = String.fromCodePoint(0x1F680);
-    const timer = String.fromCodePoint(0x23F1) + String.fromCodePoint(0xFE0F);
-    const tools = String.fromCodePoint(0x1F6E0) + String.fromCodePoint(0xFE0F);
-    const money = String.fromCodePoint(0x1F4B0);
-    const calendar = String.fromCodePoint(0x1F4C5);
-    const bulb = String.fromCodePoint(0x1F4A1);
-
-    return `${robot} *AUTOMIZE CHATBOT — RESUMO DE ORÇAMENTO* ${robot}
-------------------------------------------
-${folder} *Tipo de Projeto:* ${activeType.title}
-${page} *Quantidade de ${activeType.labelPages}:* ${pagesCount}
-${gear} *Integrações:* ${integrationsText}
-${bolt} *Fast Track (Urgente):* ${isUrgent ? `Sim ${rocket} (Taxa +25% | Entrega 30% mais rápida)` : `Não ${timer} (Prazo padrão)`}
-${tools} *Suporte Mensal:* ${supportName} (R$ ${monthlyPrice}/mês)
-------------------------------------------
-${money} *Setup Estimado:* R$ ${setupPrice.toLocaleString("pt-BR")}
-${calendar} *Prazo Estimado:* ~${timelineDays} dias úteis
-------------------------------------------
-${bulb} *Simulado em:* ${new Date().toLocaleDateString("pt-BR")}`;
+    return `*// AUTOMIZE OPERATIONAL SYSTEM — RESUMO DE ORÇAMENTO*
+--------------------------------------------------
+[+] *Tipo de Projeto:* ${activeType.title}
+[+] *Quantidade de ${activeType.labelPages}:* ${pagesCount}
+[+] *Integrações:* ${integrationsText}
+[+] *Fast Track (Urgente):* ${isUrgent ? "Sim [X] (Taxa +25% | Entrega 30% mais rápida)" : "Não [ ] (Prazo padrão)"}
+[+] *Suporte Mensal:* ${supportName} (R$ ${monthlyPrice}/mês)
+--------------------------------------------------
+[*] *Setup Estimado:* R$ ${setupPrice.toLocaleString("pt-BR")}
+[*] *Prazo Estimado:* ~${timelineDays} dias úteis
+--------------------------------------------------
+// Simulado via Automize OS em: ${new Date().toLocaleDateString("pt-BR")}`;
   };
 
   const handleWhatsAppShare = () => {
     let whatsappText = getSummaryText();
     if (formState.nome) {
-      const user = String.fromCodePoint(0x1F464);
-      whatsappText = `${user} *DADOS DO LEAD:*
+      whatsappText = `*// DADOS DE CONTATO DO CLIENTE*
 • *Nome:* ${formState.nome}
 • *Empresa:* ${formState.empresa || "Não informada"}
 • *E-mail:* ${formState.email}
@@ -353,9 +340,9 @@ ${bulb} *Simulado em:* ${new Date().toLocaleDateString("pt-BR")}`;
       setSubmitStatus("error");
       return;
     }
-    
+
     setSubmitStatus("loading");
-    
+
     // Simulate API Submission
     setTimeout(() => {
       setSubmitStatus("success");
@@ -365,7 +352,7 @@ ${bulb} *Simulado em:* ${new Date().toLocaleDateString("pt-BR")}`;
   return (
     <div className="pt-24 pb-20 max-w-7xl mx-auto px-4 md:px-8 text-left">
       {/* Back to Home Button */}
-      <button 
+      <button
         onClick={onBackToHome}
         className="inline-flex items-center gap-2 text-xs font-mono text-text-secondary hover:text-accent transition-colors mb-8 cursor-pointer focus:outline-none"
       >
@@ -388,10 +375,10 @@ ${bulb} *Simulado em:* ${new Date().toLocaleDateString("pt-BR")}`;
 
       {/* Main Form + Preview Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        
+
         {/* Left Column: Configurator Steps OR Contact Form (8 Columns) */}
         <div className="lg:col-span-8 space-y-12">
-          
+
           {!isSubmittingContact ? (
             <>
               {/* Step 1: Project Type */}
@@ -400,7 +387,7 @@ ${bulb} *Simulado em:* ${new Date().toLocaleDateString("pt-BR")}`;
                   <span className="w-5 h-5 rounded-full bg-accent/10 border border-accent/30 text-accent flex items-center justify-center font-mono text-[10px] font-bold">1</span>
                   <h2 className="text-lg md:text-xl font-display font-bold text-text-primary">Selecione o Tipo de Projeto</h2>
                 </div>
-                
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                   {PROJECT_TYPES.map((type) => {
                     const Icon = type.icon;
@@ -409,11 +396,10 @@ ${bulb} *Simulado em:* ${new Date().toLocaleDateString("pt-BR")}`;
                       <button
                         key={type.id}
                         onClick={() => setSelectedType(type.id)}
-                        className={`text-left p-5 border flex flex-col justify-between min-h-[160px] transition-all duration-300 rounded-none cursor-pointer focus:outline-none ${
-                          isSelected 
-                            ? "bg-surface border-accent shadow-[0_0_15px_rgba(182,255,59,0.1)]" 
+                        className={`text-left p-5 border flex flex-col justify-between min-h-[160px] transition-all duration-300 rounded-none cursor-pointer focus:outline-none ${isSelected
+                            ? "bg-surface border-accent shadow-[0_0_15px_rgba(182,255,59,0.1)]"
                             : "bg-surface/20 border-grid-line hover:border-text-secondary/30 hover:bg-surface/10"
-                        }`}
+                          }`}
                       >
                         <div className="flex items-center justify-between w-full mb-3">
                           <span className={`w-8 h-8 flex items-center justify-center border ${isSelected ? "border-accent text-accent" : "border-grid-line text-text-secondary"}`}>
@@ -504,7 +490,7 @@ ${bulb} *Simulado em:* ${new Date().toLocaleDateString("pt-BR")}`;
                   <span className="w-5 h-5 rounded-full bg-accent/10 border border-accent/30 text-accent flex items-center justify-center font-mono text-[10px] font-bold">3</span>
                   <h2 className="text-lg md:text-xl font-display font-bold text-text-primary">Escolha Recursos e Integrações</h2>
                 </div>
-                
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {INTEGRATIONS.map((integration) => {
                     const Icon = integration.icon;
@@ -513,11 +499,10 @@ ${bulb} *Simulado em:* ${new Date().toLocaleDateString("pt-BR")}`;
                       <button
                         key={integration.id}
                         onClick={() => handleToggleIntegration(integration.id)}
-                        className={`text-left p-5 border flex items-start gap-4 transition-all duration-300 rounded-none cursor-pointer focus:outline-none ${
-                          isChecked 
-                            ? "bg-surface border-accent shadow-[0_0_15px_rgba(182,255,59,0.05)]" 
+                        className={`text-left p-5 border flex items-start gap-4 transition-all duration-300 rounded-none cursor-pointer focus:outline-none ${isChecked
+                            ? "bg-surface border-accent shadow-[0_0_15px_rgba(182,255,59,0.05)]"
                             : "bg-surface/10 border-grid-line hover:border-text-secondary/20 hover:bg-surface/20"
-                        }`}
+                          }`}
                       >
                         <div className={`mt-0.5 w-5 h-5 border flex items-center justify-center shrink-0 transition-all ${isChecked ? "border-accent bg-accent text-bg-primary" : "border-grid-line bg-transparent text-text-secondary"}`}>
                           {isChecked ? <Check className="w-3.5 h-3.5 stroke-[3]" /> : <Icon className="w-3.5 h-3.5" />}
@@ -545,14 +530,13 @@ ${bulb} *Simulado em:* ${new Date().toLocaleDateString("pt-BR")}`;
                     <span className="w-5 h-5 rounded-full bg-accent/10 border border-accent/30 text-accent flex items-center justify-center font-mono text-[10px] font-bold">4</span>
                     <h2 className="text-lg md:text-xl font-display font-bold text-text-primary">Cronograma & Suporte Operacional</h2>
                   </div>
-                  
-                  <div 
+
+                  <div
                     onClick={() => setIsUrgent(!isUrgent)}
-                    className={`p-6 border cursor-pointer flex flex-col sm:flex-row justify-between sm:items-center gap-4 transition-all duration-300 rounded-none ${
-                      isUrgent 
-                        ? "bg-surface border-accent shadow-[0_0_15px_rgba(182,255,59,0.05)]" 
+                    className={`p-6 border cursor-pointer flex flex-col sm:flex-row justify-between sm:items-center gap-4 transition-all duration-300 rounded-none ${isUrgent
+                        ? "bg-surface border-accent shadow-[0_0_15px_rgba(182,255,59,0.05)]"
                         : "bg-surface/10 border-grid-line hover:border-text-secondary/20 hover:bg-surface/20"
-                    }`}
+                      }`}
                   >
                     <div className="space-y-1 text-left">
                       <div className="flex items-center gap-2">
@@ -585,11 +569,10 @@ ${bulb} *Simulado em:* ${new Date().toLocaleDateString("pt-BR")}`;
                         <button
                           key={plan.id}
                           onClick={() => setSelectedSupport(plan.id)}
-                          className={`text-left p-5 border flex flex-col justify-between min-h-[220px] transition-all duration-300 rounded-none cursor-pointer focus:outline-none ${
-                            isSelected 
-                              ? "bg-surface border-accent shadow-[0_0_15px_rgba(182,255,59,0.05)]" 
+                          className={`text-left p-5 border flex flex-col justify-between min-h-[220px] transition-all duration-300 rounded-none cursor-pointer focus:outline-none ${isSelected
+                              ? "bg-surface border-accent shadow-[0_0_15px_rgba(182,255,59,0.05)]"
                               : "bg-surface/10 border-grid-line hover:border-text-secondary/20 hover:bg-surface/20"
-                          }`}
+                            }`}
                         >
                           <div className="space-y-2 text-left">
                             <div className="flex items-baseline justify-between gap-1 flex-wrap">
@@ -876,7 +859,7 @@ ${bulb} *Simulado em:* ${new Date().toLocaleDateString("pt-BR")}`;
                 </button>
               )}
             </div>
-            
+
             <p className="text-[10px] text-text-secondary/60 text-center leading-relaxed">
               *Esta simulação é uma estimativa operacional de custos baseada no escopo e pode variar de acordo com integrações de terceiros ou complexidades específicas.
             </p>
