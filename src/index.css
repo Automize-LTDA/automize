@@ -57,8 +57,8 @@ html {
 
 /* Hide scrollbar for IE, Edge and Firefox */
 .no-scrollbar {
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;  /* Firefox */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Premium Scrollbar */
@@ -85,225 +85,213 @@ html {
     linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
 }
 
-/* ═══════════════════════════════════════════════════════════
-   Hero Visual Background — Premium Tech Panel (Pure CSS)
-   Zero JS · Zero blur > 40px · Static · Single DOM node
-   ═══════════════════════════════════════════════════════════ */
+/* -------------------------------------------------------
+   Hero Aurora - Digital Organic Background
+   CSS keyframes for all auto-animation.
+   JS rAF only for smooth mouse parallax via transform.
+   ------------------------------------------------------- */
 
-.hero-visual-background {
+/* Stage: full-cover container */
+.hero-aurora-stage {
   position: absolute;
   inset: 0;
   z-index: 0;
-  pointer-events: none;
   user-select: none;
+  overflow: hidden;
+  pointer-events: auto;
+}
 
-  /* ── 1. Deep gradient base ─────────────────────────────── */
+.ha-base,
+.ha-blob {
+  pointer-events: none;
+}
+
+/* Deep base gradient — never moves */
+.ha-base {
+  position: absolute;
+  inset: 0;
   background:
-    /* Subtle green ambient glow behind center-left (where "sistema" sits) */
     radial-gradient(
-      ellipse 520px 380px at 52% 42%,
-      rgba(163, 255, 48, 0.09) 0%,
-      rgba(163, 255, 48, 0.03) 35%,
+      ellipse 55% 45% at 48% 44%,
+      rgba(163, 255, 48, 0.07) 0%,
+      rgba(163, 255, 48, 0.02) 40%,
+      transparent 68%
+    ),
+    radial-gradient(
+      ellipse 60% 70% at 92% 60%,
+      rgba(15, 55, 80, 0.18) 0%,
       transparent 65%
     ),
-    /* Dark blue-teal tone on the right */
-    radial-gradient(
-      ellipse 600px 500px at 85% 55%,
-      rgba(18, 60, 90, 0.14) 0%,
-      transparent 60%
-    ),
-    /* Very subtle green on the left edge */
-    radial-gradient(
-      ellipse 400px 600px at 8% 30%,
-      rgba(30, 80, 30, 0.10) 0%,
-      transparent 55%
-    ),
-    /* Deep dark base gradient */
     linear-gradient(
-      125deg,
-      #060a07 0%,
-      #080c0a 40%,
-      #070a10 100%
+      130deg,
+      #050908 0%,
+      #070b09 35%,
+      #070a11 70%,
+      #060809 100%
     );
-
-  /* ── 3. Technical grid overlay ─────────────────────────── */
-  /* Applied via a pseudo-element to keep background layers clean */
 }
 
-/* Grid + Circuit pattern layer */
-.hero-visual-background::before {
-  content: "";
+/* Shared blob base */
+.ha-blob {
   position: absolute;
-  inset: 0;
-
-  background-image:
-    /* Fine tech grid — vertical lines */
-    linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.04) 1px,
-      transparent 1px
-    ),
-    /* Fine tech grid — horizontal lines */
-    linear-gradient(
-      0deg,
-      rgba(255, 255, 255, 0.04) 1px,
-      transparent 1px
-    ),
-    /* 4. Circuit node dots — left side */
-    radial-gradient(
-      circle 1.5px at 40px 120px,
-      rgba(182, 255, 59, 0.12) 100%,
-      transparent 100%
-    ),
-    radial-gradient(
-      circle 1px at 80px 240px,
-      rgba(182, 255, 59, 0.10) 100%,
-      transparent 100%
-    ),
-    radial-gradient(
-      circle 1.5px at 120px 360px,
-      rgba(182, 255, 59, 0.11) 100%,
-      transparent 100%
-    ),
-    radial-gradient(
-      circle 1px at 60px 480px,
-      rgba(182, 255, 59, 0.09) 100%,
-      transparent 100%
-    ),
-    /* Circuit node dots — right side */
-    radial-gradient(
-      circle 1.5px at calc(100% - 50px) 150px,
-      rgba(182, 255, 59, 0.11) 100%,
-      transparent 100%
-    ),
-    radial-gradient(
-      circle 1px at calc(100% - 90px) 300px,
-      rgba(182, 255, 59, 0.10) 100%,
-      transparent 100%
-    ),
-    radial-gradient(
-      circle 1.5px at calc(100% - 40px) 450px,
-      rgba(182, 255, 59, 0.12) 100%,
-      transparent 100%
-    ),
-    /* 4. Circuit trace lines — left edge */
-    linear-gradient(
-      0deg,
-      transparent 100px,
-      rgba(182, 255, 59, 0.06) 120px,
-      rgba(182, 255, 59, 0.06) 121px,
-      transparent 121px
-    ),
-    linear-gradient(
-      90deg,
-      transparent 38px,
-      rgba(182, 255, 59, 0.06) 40px,
-      rgba(182, 255, 59, 0.06) 41px,
-      transparent 41px
-    ),
-    /* Circuit trace lines — right edge */
-    linear-gradient(
-      0deg,
-      transparent 280px,
-      rgba(182, 255, 59, 0.06) 300px,
-      rgba(182, 255, 59, 0.06) 301px,
-      transparent 301px
-    );
-
-  background-size:
-    /* grid V */ 180px 100%,
-    /* grid H */ 100% 180px,
-    /* dots L */ 100% 100%,
-    100% 100%,
-    100% 100%,
-    100% 100%,
-    /* dots R */ 100% 100%,
-    100% 100%,
-    100% 100%,
-    /* trace L horiz */ 160px 100%,
-    /* trace L vert */ 100% 100%,
-    /* trace R horiz */ 100% 100%;
-
-  background-repeat:
-    repeat, repeat,
-    no-repeat, no-repeat, no-repeat, no-repeat,
-    no-repeat, no-repeat, no-repeat,
-    no-repeat, no-repeat, no-repeat;
+  border-radius: 40% 60% 55% 45% / 50% 45% 55% 50%;
+  will-change: transform;
 }
 
-/* 5. Diagonal accent lines + 6. Noise texture */
-.hero-visual-background::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-
-  background-image:
-    /* Diagonal line — top-left to bottom-right */
-    linear-gradient(
-      135deg,
-      transparent 5%,
-      rgba(182, 255, 59, 0.04) 5.3%,
-      rgba(182, 255, 59, 0.04) 5.5%,
-      transparent 5.8%,
-      transparent 100%
-    ),
-    /* Diagonal line — bottom-left to top-right */
-    linear-gradient(
-      -135deg,
-      transparent 8%,
-      rgba(182, 255, 59, 0.03) 8.2%,
-      rgba(182, 255, 59, 0.03) 8.4%,
-      transparent 8.6%,
-      transparent 100%
-    ),
-    /* 6. CSS noise texture (repeating-conic-gradient trick) */
-    repeating-conic-gradient(
-      rgba(255, 255, 255, 0.008) 0% 25%,
-      transparent 0% 50%
-    );
-
-  background-size:
-    100% 100%,
-    100% 100%,
-    4px 4px;
+/* Blob 1: large lime-green, upper-left */
+.ha-blob-1 {
+  width: 680px;
+  height: 560px;
+  top: -18%;
+  left: -14%;
+  background: radial-gradient(
+    ellipse at 40% 45%,
+    rgba(163, 255, 48, 0.18) 0%,
+    rgba(120, 220, 30, 0.08) 40%,
+    transparent 72%
+  );
+  filter: blur(38px);
+  opacity: 0.85;
+  animation: auroraBlob1 22s ease-in-out infinite alternate;
 }
 
-/* ── Responsiveness ──────────────────────────────────────── */
+@keyframes auroraBlob1 {
+  0%   { transform: translate(0px, 0px) scale(1) rotate(-2deg); opacity: 0.80; }
+  30%  { transform: translate(28px, 18px) scale(1.06) rotate(1deg); opacity: 0.90; }
+  60%  { transform: translate(-15px, 32px) scale(0.96) rotate(-3deg); opacity: 0.78; }
+  100% { transform: translate(20px, -10px) scale(1.04) rotate(2deg); opacity: 0.88; }
+}
+
+/* Blob 2: mid lime accent, upper-right */
+.ha-blob-2 {
+  width: 520px;
+  height: 420px;
+  top: -12%;
+  right: -8%;
+  background: radial-gradient(
+    ellipse at 60% 40%,
+    rgba(140, 255, 40, 0.12) 0%,
+    rgba(100, 190, 20, 0.05) 45%,
+    transparent 70%
+  );
+  filter: blur(30px);
+  opacity: 0.75;
+  border-radius: 55% 45% 40% 60% / 45% 55% 45% 55%;
+  animation: auroraBlob2 28s ease-in-out infinite alternate;
+}
+
+@keyframes auroraBlob2 {
+  0%   { transform: translate(0px, 0px) scale(1) rotate(3deg); opacity: 0.70; }
+  40%  { transform: translate(-22px, 25px) scale(1.08) rotate(-2deg); opacity: 0.82; }
+  70%  { transform: translate(18px, 10px) scale(0.94) rotate(4deg); opacity: 0.68; }
+  100% { transform: translate(-10px, -18px) scale(1.05) rotate(-1deg); opacity: 0.78; }
+}
+
+/* Blob 3: deep teal-blue, lower-right edge */
+.ha-blob-3 {
+  width: 600px;
+  height: 480px;
+  bottom: -20%;
+  right: -10%;
+  background: radial-gradient(
+    ellipse at 55% 50%,
+    rgba(20, 80, 110, 0.20) 0%,
+    rgba(10, 50, 80, 0.10) 40%,
+    transparent 68%
+  );
+  filter: blur(35px);
+  opacity: 0.80;
+  border-radius: 45% 55% 60% 40% / 55% 40% 60% 45%;
+  animation: auroraBlob3 32s ease-in-out infinite alternate;
+}
+
+@keyframes auroraBlob3 {
+  0%   { transform: translate(0px, 0px) scale(1) rotate(-4deg); opacity: 0.75; }
+  35%  { transform: translate(-25px, -20px) scale(1.07) rotate(2deg); opacity: 0.88; }
+  65%  { transform: translate(15px, 18px) scale(0.95) rotate(-2deg); opacity: 0.72; }
+  100% { transform: translate(-8px, 25px) scale(1.03) rotate(3deg); opacity: 0.82; }
+}
+
+/* Blob 4: bright lime accent, lower-left corner */
+.ha-blob-4 {
+  width: 360px;
+  height: 300px;
+  bottom: -8%;
+  left: -6%;
+  background: radial-gradient(
+    ellipse at 45% 50%,
+    rgba(182, 255, 59, 0.14) 0%,
+    rgba(140, 220, 40, 0.06) 42%,
+    transparent 68%
+  );
+  filter: blur(28px);
+  opacity: 0.70;
+  border-radius: 60% 40% 45% 55% / 40% 60% 40% 60%;
+  animation: auroraBlob4 18s ease-in-out infinite alternate;
+}
+
+@keyframes auroraBlob4 {
+  0%   { transform: translate(0px, 0px) scale(1) rotate(5deg); opacity: 0.65; }
+  50%  { transform: translate(20px, -15px) scale(1.10) rotate(-3deg); opacity: 0.78; }
+  100% { transform: translate(-12px, 10px) scale(0.93) rotate(6deg); opacity: 0.62; }
+}
+
+/* Blob 5: dark green wash, center aura */
+.ha-blob-5 {
+  width: 500px;
+  height: 380px;
+  top: 15%;
+  left: 20%;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(40, 100, 20, 0.10) 0%,
+    rgba(20, 70, 10, 0.04) 45%,
+    transparent 70%
+  );
+  filter: blur(40px);
+  opacity: 0.65;
+  border-radius: 50% 50% 45% 55% / 55% 45% 55% 45%;
+  animation: auroraBlob5 36s ease-in-out infinite alternate;
+}
+
+@keyframes auroraBlob5 {
+  0%   { transform: translate(0px, 0px) scale(1) rotate(-1deg); opacity: 0.60; }
+  25%  { transform: translate(15px, 20px) scale(1.05) rotate(2deg); opacity: 0.70; }
+  55%  { transform: translate(-20px, 8px) scale(0.97) rotate(-2deg); opacity: 0.58; }
+  80%  { transform: translate(10px, -15px) scale(1.04) rotate(1deg); opacity: 0.68; }
+  100% { transform: translate(-5px, 12px) scale(0.99) rotate(-1deg); opacity: 0.62; }
+}
+
+/* Mobile */
 @media (max-width: 768px) {
-  .hero-visual-background::before {
-    /* Simplify grid, hide circuit dots */
-    background-image:
-      linear-gradient(
-        90deg,
-        rgba(255, 255, 255, 0.03) 1px,
-        transparent 1px
-      ),
-      linear-gradient(
-        0deg,
-        rgba(255, 255, 255, 0.03) 1px,
-        transparent 1px
-      );
-    background-size: 120px 100%, 100% 120px;
-    background-repeat: repeat;
+  .ha-blob-1 {
+    width: 340px;
+    height: 280px;
+    filter: blur(24px);
+    opacity: 0.70;
   }
-
-  .hero-visual-background::after {
-    /* Keep only the noise, remove diagonals */
-    background-image:
-      repeating-conic-gradient(
-        rgba(255, 255, 255, 0.006) 0% 25%,
-        transparent 0% 50%
-      );
-    background-size: 4px 4px;
+  .ha-blob-2 {
+    width: 260px;
+    height: 210px;
+    filter: blur(20px);
+    opacity: 0.60;
+  }
+  .ha-blob-3 {
+    width: 280px;
+    height: 230px;
+    filter: blur(22px);
+    opacity: 0.65;
+  }
+  .ha-blob-4,
+  .ha-blob-5 {
+    display: none;
   }
 }
 
-/* ── Reduced motion ──────────────────────────────────────── */
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .hero-visual-background,
-  .hero-visual-background::before,
-  .hero-visual-background::after {
+  .ha-blob {
     animation: none !important;
+    transform: none !important;
   }
 }
-
