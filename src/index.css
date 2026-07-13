@@ -85,73 +85,225 @@ html {
     linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
 }
 
-/* Hero Background Tech Effects - V3 Optimized */
-.hero-background-effects {
+/* ═══════════════════════════════════════════════════════════
+   Hero Visual Background — Premium Tech Panel (Pure CSS)
+   Zero JS · Zero blur > 40px · Static · Single DOM node
+   ═══════════════════════════════════════════════════════════ */
+
+.hero-visual-background {
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  overflow: hidden;
+  user-select: none;
+
+  /* ── 1. Deep gradient base ─────────────────────────────── */
+  background:
+    /* Subtle green ambient glow behind center-left (where "sistema" sits) */
+    radial-gradient(
+      ellipse 520px 380px at 52% 42%,
+      rgba(163, 255, 48, 0.09) 0%,
+      rgba(163, 255, 48, 0.03) 35%,
+      transparent 65%
+    ),
+    /* Dark blue-teal tone on the right */
+    radial-gradient(
+      ellipse 600px 500px at 85% 55%,
+      rgba(18, 60, 90, 0.14) 0%,
+      transparent 60%
+    ),
+    /* Very subtle green on the left edge */
+    radial-gradient(
+      ellipse 400px 600px at 8% 30%,
+      rgba(30, 80, 30, 0.10) 0%,
+      transparent 55%
+    ),
+    /* Deep dark base gradient */
+    linear-gradient(
+      125deg,
+      #060a07 0%,
+      #080c0a 40%,
+      #070a10 100%
+    );
+
+  /* ── 3. Technical grid overlay ─────────────────────────── */
+  /* Applied via a pseudo-element to keep background layers clean */
 }
 
-.hero-grid {
+/* Grid + Circuit pattern layer */
+.hero-visual-background::before {
+  content: "";
   position: absolute;
   inset: 0;
-  background-size: 50px 50px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  pointer-events: none;
+
+  background-image:
+    /* Fine tech grid — vertical lines */
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px
+    ),
+    /* Fine tech grid — horizontal lines */
+    linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px
+    ),
+    /* 4. Circuit node dots — left side */
+    radial-gradient(
+      circle 1.5px at 40px 120px,
+      rgba(182, 255, 59, 0.12) 100%,
+      transparent 100%
+    ),
+    radial-gradient(
+      circle 1px at 80px 240px,
+      rgba(182, 255, 59, 0.10) 100%,
+      transparent 100%
+    ),
+    radial-gradient(
+      circle 1.5px at 120px 360px,
+      rgba(182, 255, 59, 0.11) 100%,
+      transparent 100%
+    ),
+    radial-gradient(
+      circle 1px at 60px 480px,
+      rgba(182, 255, 59, 0.09) 100%,
+      transparent 100%
+    ),
+    /* Circuit node dots — right side */
+    radial-gradient(
+      circle 1.5px at calc(100% - 50px) 150px,
+      rgba(182, 255, 59, 0.11) 100%,
+      transparent 100%
+    ),
+    radial-gradient(
+      circle 1px at calc(100% - 90px) 300px,
+      rgba(182, 255, 59, 0.10) 100%,
+      transparent 100%
+    ),
+    radial-gradient(
+      circle 1.5px at calc(100% - 40px) 450px,
+      rgba(182, 255, 59, 0.12) 100%,
+      transparent 100%
+    ),
+    /* 4. Circuit trace lines — left edge */
+    linear-gradient(
+      0deg,
+      transparent 100px,
+      rgba(182, 255, 59, 0.06) 120px,
+      rgba(182, 255, 59, 0.06) 121px,
+      transparent 121px
+    ),
+    linear-gradient(
+      90deg,
+      transparent 38px,
+      rgba(182, 255, 59, 0.06) 40px,
+      rgba(182, 255, 59, 0.06) 41px,
+      transparent 41px
+    ),
+    /* Circuit trace lines — right edge */
+    linear-gradient(
+      0deg,
+      transparent 280px,
+      rgba(182, 255, 59, 0.06) 300px,
+      rgba(182, 255, 59, 0.06) 301px,
+      transparent 301px
+    );
+
+  background-size:
+    /* grid V */ 180px 100%,
+    /* grid H */ 100% 180px,
+    /* dots L */ 100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    /* dots R */ 100% 100%,
+    100% 100%,
+    100% 100%,
+    /* trace L horiz */ 160px 100%,
+    /* trace L vert */ 100% 100%,
+    /* trace R horiz */ 100% 100%;
+
+  background-repeat:
+    repeat, repeat,
+    no-repeat, no-repeat, no-repeat, no-repeat,
+    no-repeat, no-repeat, no-repeat,
+    no-repeat, no-repeat, no-repeat;
 }
 
-.hero-glow {
+/* 5. Diagonal accent lines + 6. Noise texture */
+.hero-visual-background::after {
+  content: "";
   position: absolute;
-  width: 420px;
-  height: 420px;
-  border-radius: 50%;
-  background: rgba(166, 255, 46, 0.16);
-  filter: blur(70px);
-  opacity: 0.65;
-  will-change: transform, opacity;
-  animation: heroGlowMove 14s ease-in-out infinite alternate;
+  inset: 0;
+
+  background-image:
+    /* Diagonal line — top-left to bottom-right */
+    linear-gradient(
+      135deg,
+      transparent 5%,
+      rgba(182, 255, 59, 0.04) 5.3%,
+      rgba(182, 255, 59, 0.04) 5.5%,
+      transparent 5.8%,
+      transparent 100%
+    ),
+    /* Diagonal line — bottom-left to top-right */
+    linear-gradient(
+      -135deg,
+      transparent 8%,
+      rgba(182, 255, 59, 0.03) 8.2%,
+      rgba(182, 255, 59, 0.03) 8.4%,
+      transparent 8.6%,
+      transparent 100%
+    ),
+    /* 6. CSS noise texture (repeating-conic-gradient trick) */
+    repeating-conic-gradient(
+      rgba(255, 255, 255, 0.008) 0% 25%,
+      transparent 0% 50%
+    );
+
+  background-size:
+    100% 100%,
+    100% 100%,
+    4px 4px;
 }
 
-.hero-glow-one {
-  top: -180px;
-  left: -120px;
-}
-
-.hero-glow-two {
-  right: -170px;
-  bottom: -190px;
-  animation-delay: -5s;
-}
-
-@keyframes heroGlowMove {
-  from {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.45;
-  }
-  to {
-    transform: translate3d(35px, 20px, 0) scale(1.08);
-    opacity: 0.7;
-  }
-}
-
+/* ── Responsiveness ──────────────────────────────────────── */
 @media (max-width: 768px) {
-  .hero-glow {
-    width: 280px;
-    height: 280px;
-    filter: blur(40px);
+  .hero-visual-background::before {
+    /* Simplify grid, hide circuit dots */
+    background-image:
+      linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.03) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.03) 1px,
+        transparent 1px
+      );
+    background-size: 120px 100%, 100% 120px;
+    background-repeat: repeat;
   }
 
-  .hero-glow-two {
-    display: none;
+  .hero-visual-background::after {
+    /* Keep only the noise, remove diagonals */
+    background-image:
+      repeating-conic-gradient(
+        rgba(255, 255, 255, 0.006) 0% 25%,
+        transparent 0% 50%
+      );
+    background-size: 4px 4px;
   }
 }
 
+/* ── Reduced motion ──────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
-  .hero-glow {
+  .hero-visual-background,
+  .hero-visual-background::before,
+  .hero-visual-background::after {
     animation: none !important;
   }
 }
+
