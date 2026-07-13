@@ -1,13 +1,50 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 
 export const Hero: React.FC = () => {
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+
+  useEffect(() => {
+    if (
+      window.matchMedia("(max-width: 768px)").matches || 
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    const handleMouseMove = (e: MouseEvent) => {
+      const { clientX, clientY } = e;
+      const x = (clientX - window.innerWidth / 2) / 35;
+      const y = (clientY - window.innerHeight / 2) / 35;
+      setMousePos({ x, y });
+    };
+
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, []);
+
   return (
     <section className="relative min-h-screen flex items-center pt-28 pb-20 overflow-hidden z-10 border-b border-grid-line">
       {/* Decorative background horizontal axis line */}
-      <div className="absolute top-[40%] left-0 w-full h-[1px] bg-grid-line"></div>
+      <div className="absolute top-[40%] left-0 w-full h-[1px] bg-grid-line z-[2]"></div>
 
-      <div className="max-w-7xl mx-auto px-4 md:px-8 w-full relative">
+      {/* Background Animated & Parallax Tech Effects */}
+      <div 
+        className="hero-background-effects" 
+        aria-hidden="true"
+        style={{
+          transform: `translate(${mousePos.x}px, ${mousePos.y}px)`,
+          transition: "transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+        }}
+      >
+        <div className="hero-grid" />
+        <span className="hero-glow hero-glow-one" />
+        <span className="hero-glow hero-glow-two" />
+        <span className="hero-scanline" />
+        <span className="hero-particles" />
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 md:px-8 w-full relative z-[3]">
         {/* Centered layout wrapper */}
         <div className="max-w-4xl mx-auto text-center flex flex-col items-center relative z-10">
 
