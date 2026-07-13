@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import {
   ArrowLeft,
   Check,
@@ -20,6 +20,23 @@ import {
   AlertCircle,
   Loader2
 } from "lucide-react";
+
+const EMOJIS = {
+  robo: "\u{1F916}",         // 🤖
+  projeto: "\u{1F4CB}",      // 📋
+  secoes: "\u{1F4D1}",       // 📑
+  integracao: "\u{1F517}",   // 🔗
+  urgente: "\u{26A1}\u{FE0F}", // ⚡️
+  suporte: "\u{1F6E0}\u{FE0F}", // 🛠️
+  dinheiro: "\u{1F4B0}",     // 💰
+  calendario: "\u{1F4C5}",   // 📅
+  lampada: "\u{1F4A1}",      // 💡
+  usuario: "\u{1F464}",      // 👤
+  empresa: "\u{1F3E2}",      // 🏢
+  email: "\u{1F4E7}",        // 📧
+  telefone: "\u{1F4F1}",     // 📱
+  balao: "\u{1F4AC}",        // 💬
+};
 
 const formatWhatsApp = (value: string) => {
   const clean = value.replace(/\D/g, "");
@@ -289,38 +306,51 @@ export const PricingPage: React.FC<PricingPageProps> = ({ onBackToHome }) => {
     );
   };
 
-  const getSummaryText = () => {
+  const handleWhatsAppShare = () => {
     const integrationsText = selectedIntegrations.length > 0
       ? selectedIntegrations.map(id => INTEGRATIONS.find(i => i.id === id)?.name).join(", ")
       : "Nenhuma";
 
-    return `🤖 *AUTOMIZE CHATBOT — RESUMO DE ORÇAMENTO* 🤖
-------------------------------------------
-📁 *Tipo de Projeto:* ${activeType.title}
-📄 *Quantidade de ${activeType.labelPages}:* ${pagesCount}
-⚙️ *Integrações:* ${integrationsText}
-⚡ *Fast Track (Urgente):* ${isUrgent ? "Sim 🚀 (Taxa +25% | Entrega 30% mais rápida)" : "Não ⏱️ (Prazo padrão)"}
-🛠️ *Suporte Mensal:* ${supportName} (R$ ${monthlyPrice}/mês)
-------------------------------------------
-💰 *Setup Estimado:* R$ ${setupPrice.toLocaleString("pt-BR")}
-📅 *Prazo Estimado:* ~${timelineDays} dias úteis
-------------------------------------------
-💡 *Simulado em:* ${new Date().toLocaleDateString("pt-BR")}`;
-  };
+    const lines: string[] = [];
 
-  const handleWhatsAppShare = () => {
-    let whatsappText = getSummaryText();
     if (formState.nome) {
-      whatsappText = `👤 *DADOS DO LEAD:*
-• *Nome:* ${formState.nome}
-• *Empresa:* ${formState.empresa || "Não informada"}
-• *E-mail:* ${formState.email}
-• *WhatsApp:* ${formState.whatsapp}
-
-` + whatsappText;
+      lines.push(
+        `${EMOJIS.usuario} *DADOS DO LEAD:*`,
+        `• *Nome:* ${formState.nome}`,
+        `• *Empresa:* ${formState.empresa || "Não informada"}`,
+        `• *E-mail:* ${formState.email}`,
+        `• *WhatsApp:* ${formState.whatsapp}`,
+        ""
+      );
     }
-    const text = encodeURIComponent(whatsappText);
-    window.open(`https://wa.me/5581999374666?text=${text}`, "_blank");
+
+    lines.push(
+      `${EMOJIS.robo} *AUTOMIZE CHATBOT — RESUMO DE ORÇAMENTO* ${EMOJIS.robo}`,
+      "",
+      "━━━━━━━━━━━━━━━━━━━━",
+      "",
+      `${EMOJIS.projeto} *Tipo de Projeto:* ${activeType.title}`,
+      `${EMOJIS.secoes} *Quantidade de ${activeType.labelPages}:* ${pagesCount}`,
+      `${EMOJIS.integracao} *Integrações:* ${integrationsText}`,
+      `${EMOJIS.urgente} *Fast Track (Urgente):* ${isUrgent ? `Sim ${EMOJIS.urgente} (Taxa +25% | Entrega 30% mais rápida)` : "Não — Prazo padrão"}`,
+      `${EMOJIS.suporte} *Suporte Mensal:* ${supportName} (R$ ${monthlyPrice}/mês)`,
+      "",
+      "━━━━━━━━━━━━━━━━━━━━",
+      "",
+      `${EMOJIS.dinheiro} *Setup Estimado:* R$ ${setupPrice.toLocaleString("pt-BR")}`,
+      `${EMOJIS.calendario} *Prazo Estimado:* ~${timelineDays} dias úteis`,
+      "",
+      "━━━━━━━━━━━━━━━━━━━━",
+      "",
+      `${EMOJIS.lampada} *Simulado em:* ${new Date().toLocaleDateString("pt-BR")}`
+    );
+
+    const mensagem = lines.join("\n");
+
+    const url = new URL("https://wa.me/5581999374666");
+    url.searchParams.set("text", mensagem);
+
+    window.open(url.toString(), "_blank", "noopener,noreferrer");
   };
 
   const handleContactChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {

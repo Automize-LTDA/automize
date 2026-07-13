@@ -1,9 +1,26 @@
-﻿import React, { useState } from "react";
+import React, { useState } from "react";
 import { ArrowLeft, Mail, Clock, Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 
 interface ContactPageProps {
   onBackToHome: () => void;
 }
+
+const EMOJIS = {
+  robo: "\u{1F916}",         // 🤖
+  projeto: "\u{1F4CB}",      // 📋
+  secoes: "\u{1F4D1}",       // 📑
+  integracao: "\u{1F517}",   // 🔗
+  urgente: "\u{26A1}\u{FE0F}", // ⚡️
+  suporte: "\u{1F6E0}\u{FE0F}", // 🛠️
+  dinheiro: "\u{1F4B0}",     // 💰
+  calendario: "\u{1F4C5}",   // 📅
+  lampada: "\u{1F4A1}",      // 💡
+  usuario: "\u{1F464}",      // 👤
+  empresa: "\u{1F3E2}",      // 🏢
+  email: "\u{1F4E7}",        // 📧
+  telefone: "\u{1F4F1}",     // 📱
+  balao: "\u{1F4AC}",        // 💬
+};
 
 const formatWhatsApp = (value: string) => {
   const clean = value.replace(/\D/g, "");
@@ -46,21 +63,32 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onBackToHome }) => {
     setTimeout(() => {
       setStatus("success");
 
-      // WhatsApp share with chatbot formatting
-      const whatsappText = `🤖 *AUTOMIZE CHATBOT — NOVO CONTATO* 🤖
-------------------------------------------
-👤 *Nome:* ${formState.nome}
-🏢 *Empresa:* ${formState.empresa || "Não informada"}
-📧 *E-mail:* ${formState.email}
-📱 *WhatsApp:* ${formState.whatsapp}
-------------------------------------------
-💬 *Mensagem/Escopo:*
-"${formState.descricao}"
-------------------------------------------
-💡 *Enviado em:* ${new Date().toLocaleDateString("pt-BR")}`;
+      const lines: string[] = [
+        `${EMOJIS.robo} *AUTOMIZE CHATBOT — NOVO CONTATO* ${EMOJIS.robo}`,
+        "",
+        "━━━━━━━━━━━━━━━━━━━━",
+        "",
+        `${EMOJIS.usuario} *Nome:* ${formState.nome}`,
+        `${EMOJIS.empresa} *Empresa:* ${formState.empresa || "Não informada"}`,
+        `${EMOJIS.email} *E-mail:* ${formState.email}`,
+        `${EMOJIS.telefone} *WhatsApp:* ${formState.whatsapp}`,
+        "",
+        "━━━━━━━━━━━━━━━━━━━━",
+        "",
+        `${EMOJIS.balao} *Mensagem/Escopo:*`,
+        `"${formState.descricao}"`,
+        "",
+        "━━━━━━━━━━━━━━━━━━━━",
+        "",
+        `${EMOJIS.lampada} *Enviado em:* ${new Date().toLocaleDateString("pt-BR")}`
+      ];
 
-      const text = encodeURIComponent(whatsappText);
-      window.open(`https://wa.me/5581999374666?text=${text}`, "_blank");
+      const mensagem = lines.join("\n");
+
+      const url = new URL("https://wa.me/5581999374666");
+      url.searchParams.set("text", mensagem);
+
+      window.open(url.toString(), "_blank", "noopener,noreferrer");
 
       setFormState({
         nome: "",
