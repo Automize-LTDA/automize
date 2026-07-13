@@ -47,17 +47,17 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onBackToHome }) => {
       setStatus("success");
 
       // WhatsApp share with chatbot formatting
-      const whatsappText = `*// AUTOMIZE OPERATIONAL SYSTEM — NOVO CONTATO*
---------------------------------------------------
-[+] *Nome:* ${formState.nome}
-[+] *Empresa:* ${formState.empresa || "Não informada"}
-[+] *E-mail:* ${formState.email}
-[+] *WhatsApp:* ${formState.whatsapp}
---------------------------------------------------
-[*] *Mensagem/Escopo:*
+      const whatsappText = `🤖 *AUTOMIZE CHATBOT — NOVO CONTATO* 🤖
+------------------------------------------
+👤 *Nome:* ${formState.nome}
+🏢 *Empresa:* ${formState.empresa || "Não informada"}
+📧 *E-mail:* ${formState.email}
+📱 *WhatsApp:* ${formState.whatsapp}
+------------------------------------------
+💬 *Mensagem/Escopo:*
 "${formState.descricao}"
---------------------------------------------------
-// Enviado via Automize OS em: ${new Date().toLocaleDateString("pt-BR")}`;
+------------------------------------------
+💡 *Enviado em:* ${new Date().toLocaleDateString("pt-BR")}`;
 
       const text = encodeURIComponent(whatsappText);
       window.open(`https://wa.me/5581999374666?text=${text}`, "_blank");

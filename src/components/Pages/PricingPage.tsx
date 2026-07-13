@@ -284,34 +284,34 @@ export const PricingPage: React.FC<PricingPageProps> = ({ onBackToHome }) => {
   const { setupPrice, timelineDays, monthlyPrice, supportName } = calculateEstimate();
 
   const handleToggleIntegration = (id: string) => {
-    setSelectedIntegrations(prev => 
+    setSelectedIntegrations(prev =>
       prev.includes(id) ? prev.filter(item => item !== id) : [...prev, id]
     );
   };
 
   const getSummaryText = () => {
-    const integrationsText = selectedIntegrations.length > 0 
+    const integrationsText = selectedIntegrations.length > 0
       ? selectedIntegrations.map(id => INTEGRATIONS.find(i => i.id === id)?.name).join(", ")
       : "Nenhuma";
 
-    return `*// AUTOMIZE OPERATIONAL SYSTEM — RESUMO DE ORÇAMENTO*
---------------------------------------------------
-[+] *Tipo de Projeto:* ${activeType.title}
-[+] *Quantidade de ${activeType.labelPages}:* ${pagesCount}
-[+] *Integrações:* ${integrationsText}
-[+] *Fast Track (Urgente):* ${isUrgent ? "Sim [X] (Taxa +25% | Entrega 30% mais rápida)" : "Não [ ] (Prazo padrão)"}
-[+] *Suporte Mensal:* ${supportName} (R$ ${monthlyPrice}/mês)
---------------------------------------------------
-[*] *Setup Estimado:* R$ ${setupPrice.toLocaleString("pt-BR")}
-[*] *Prazo Estimado:* ~${timelineDays} dias úteis
---------------------------------------------------
-// Simulado via Automize OS em: ${new Date().toLocaleDateString("pt-BR")}`;
+    return `🤖 *AUTOMIZE CHATBOT — RESUMO DE ORÇAMENTO* 🤖
+------------------------------------------
+📁 *Tipo de Projeto:* ${activeType.title}
+📄 *Quantidade de ${activeType.labelPages}:* ${pagesCount}
+⚙️ *Integrações:* ${integrationsText}
+⚡ *Fast Track (Urgente):* ${isUrgent ? "Sim 🚀 (Taxa +25% | Entrega 30% mais rápida)" : "Não ⏱️ (Prazo padrão)"}
+🛠️ *Suporte Mensal:* ${supportName} (R$ ${monthlyPrice}/mês)
+------------------------------------------
+💰 *Setup Estimado:* R$ ${setupPrice.toLocaleString("pt-BR")}
+📅 *Prazo Estimado:* ~${timelineDays} dias úteis
+------------------------------------------
+💡 *Simulado em:* ${new Date().toLocaleDateString("pt-BR")}`;
   };
 
   const handleWhatsAppShare = () => {
     let whatsappText = getSummaryText();
     if (formState.nome) {
-      whatsappText = `*// DADOS DE CONTATO DO CLIENTE*
+      whatsappText = `👤 *DADOS DO LEAD:*
 • *Nome:* ${formState.nome}
 • *Empresa:* ${formState.empresa || "Não informada"}
 • *E-mail:* ${formState.email}
@@ -397,8 +397,8 @@ export const PricingPage: React.FC<PricingPageProps> = ({ onBackToHome }) => {
                         key={type.id}
                         onClick={() => setSelectedType(type.id)}
                         className={`text-left p-5 border flex flex-col justify-between min-h-[160px] transition-all duration-300 rounded-none cursor-pointer focus:outline-none ${isSelected
-                            ? "bg-surface border-accent shadow-[0_0_15px_rgba(182,255,59,0.1)]"
-                            : "bg-surface/20 border-grid-line hover:border-text-secondary/30 hover:bg-surface/10"
+                          ? "bg-surface border-accent shadow-[0_0_15px_rgba(182,255,59,0.1)]"
+                          : "bg-surface/20 border-grid-line hover:border-text-secondary/30 hover:bg-surface/10"
                           }`}
                       >
                         <div className="flex items-center justify-between w-full mb-3">
@@ -500,8 +500,8 @@ export const PricingPage: React.FC<PricingPageProps> = ({ onBackToHome }) => {
                         key={integration.id}
                         onClick={() => handleToggleIntegration(integration.id)}
                         className={`text-left p-5 border flex items-start gap-4 transition-all duration-300 rounded-none cursor-pointer focus:outline-none ${isChecked
-                            ? "bg-surface border-accent shadow-[0_0_15px_rgba(182,255,59,0.05)]"
-                            : "bg-surface/10 border-grid-line hover:border-text-secondary/20 hover:bg-surface/20"
+                          ? "bg-surface border-accent shadow-[0_0_15px_rgba(182,255,59,0.05)]"
+                          : "bg-surface/10 border-grid-line hover:border-text-secondary/20 hover:bg-surface/20"
                           }`}
                       >
                         <div className={`mt-0.5 w-5 h-5 border flex items-center justify-center shrink-0 transition-all ${isChecked ? "border-accent bg-accent text-bg-primary" : "border-grid-line bg-transparent text-text-secondary"}`}>
@@ -534,8 +534,8 @@ export const PricingPage: React.FC<PricingPageProps> = ({ onBackToHome }) => {
                   <div
                     onClick={() => setIsUrgent(!isUrgent)}
                     className={`p-6 border cursor-pointer flex flex-col sm:flex-row justify-between sm:items-center gap-4 transition-all duration-300 rounded-none ${isUrgent
-                        ? "bg-surface border-accent shadow-[0_0_15px_rgba(182,255,59,0.05)]"
-                        : "bg-surface/10 border-grid-line hover:border-text-secondary/20 hover:bg-surface/20"
+                      ? "bg-surface border-accent shadow-[0_0_15px_rgba(182,255,59,0.05)]"
+                      : "bg-surface/10 border-grid-line hover:border-text-secondary/20 hover:bg-surface/20"
                       }`}
                   >
                     <div className="space-y-1 text-left">
@@ -570,8 +570,8 @@ export const PricingPage: React.FC<PricingPageProps> = ({ onBackToHome }) => {
                           key={plan.id}
                           onClick={() => setSelectedSupport(plan.id)}
                           className={`text-left p-5 border flex flex-col justify-between min-h-[220px] transition-all duration-300 rounded-none cursor-pointer focus:outline-none ${isSelected
-                              ? "bg-surface border-accent shadow-[0_0_15px_rgba(182,255,59,0.05)]"
-                              : "bg-surface/10 border-grid-line hover:border-text-secondary/20 hover:bg-surface/20"
+                            ? "bg-surface border-accent shadow-[0_0_15px_rgba(182,255,59,0.05)]"
+                            : "bg-surface/10 border-grid-line hover:border-text-secondary/20 hover:bg-surface/20"
                             }`}
                         >
                           <div className="space-y-2 text-left">
