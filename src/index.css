@@ -85,112 +85,191 @@ html {
     linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
 }
 
-/* Hero Background Tech Effects */
+/* Hero Background Tech Effects - V2 */
 .hero-background-effects {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  z-index: 1;
+  z-index: 0;
   pointer-events: none;
   user-select: none;
 }
 
+/* 3. Anime levemente a grade já existente */
 .hero-grid {
   position: absolute;
-  inset: 0;
+  inset: -20px;
   background-size: 50px 50px;
   background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
-  animation: gridMove 30s linear infinite;
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  animation: gridOscillate 22s ease-in-out infinite alternate;
   pointer-events: none;
-  user-select: none;
+  will-change: transform;
 }
 
-@keyframes gridMove {
-  0% { background-position: 0 0; }
-  100% { background-position: 50px 50px; }
+@keyframes gridOscillate {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(15px, 15px); }
 }
 
-.hero-glow {
+/* 2. Rede tecnológica no fundo (pontos e linhas) */
+.hero-data-network {
+  position: absolute;
+  inset: -20px;
+  background-image: 
+    radial-gradient(rgba(182, 255, 59, 0.8) 1.5px, transparent 1.5px),
+    linear-gradient(45deg, transparent 48%, rgba(182, 255, 59, 0.15) 49%, rgba(182, 255, 59, 0.15) 51%, transparent 52%),
+    linear-gradient(-45deg, transparent 48%, rgba(182, 255, 59, 0.15) 49%, rgba(182, 255, 59, 0.15) 51%, transparent 52%);
+  background-size: 60px 60px;
+  background-position: 0 0, 30px 30px, 30px 30px;
+  opacity: 0.20;
+  animation: dataNetworkMove 30s linear infinite;
+  pointer-events: none;
+  will-change: transform;
+}
+
+@keyframes dataNetworkMove {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(-60px, -60px); }
+}
+
+/* 5. Três formas circulares tecnológicas */
+.hero-tech-circle {
   position: absolute;
   border-radius: 50%;
-  filter: blur(120px);
-  opacity: 0.12;
+  border: 1px dashed rgba(182, 255, 59, 0.12);
   pointer-events: none;
-  user-select: none;
+  will-change: transform;
 }
 
-.hero-glow-one {
-  top: 30%;
-  left: 50%;
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, var(--color-accent) 0%, transparent 70%);
-  transform: translate(-50%, -50%);
-  animation: glowMoveOne 25s ease-in-out infinite alternate;
+.hero-tech-circle::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(182, 255, 59, 0.08);
+  border-left-color: transparent;
+  border-right-color: transparent;
 }
 
-.hero-glow-two {
-  bottom: 5%;
-  right: 5%;
+.hero-tech-circle-one {
+  top: 15%;
+  left: -5%;
   width: 400px;
   height: 400px;
-  background: radial-gradient(circle, var(--color-tech-blue) 0%, transparent 70%);
-  animation: glowMoveTwo 35s ease-in-out infinite alternate;
+  animation: spinSlowly 40s linear infinite;
 }
 
-@keyframes glowMoveOne {
-  0% { transform: translate(-50%, -50%) scale(1) translate(-20px, -20px); }
-  50% { transform: translate(-50%, -50%) scale(1.15) translate(20px, 30px); }
-  100% { transform: translate(-50%, -50%) scale(0.9) translate(-10px, -30px); }
+.hero-tech-circle-two {
+  bottom: 10%;
+  right: -10%;
+  width: 600px;
+  height: 600px;
+  border-style: dotted;
+  border-width: 2px;
+  opacity: 0.16;
+  animation: spinSlowlyReverse 50s linear infinite;
 }
 
-@keyframes glowMoveTwo {
-  0% { transform: scale(1) translate(15px, 15px); }
-  50% { transform: scale(1.2) translate(-25px, -15px); }
-  100% { transform: scale(0.95) translate(15px, -25px); }
+.hero-tech-circle-three {
+  top: 50%;
+  left: 80%;
+  width: 250px;
+  height: 250px;
+  border: 1px solid rgba(182, 255, 59, 0.15);
+  border-top-color: transparent;
+  animation: spinSlowly 30s linear infinite;
 }
 
-.hero-scanline {
+@keyframes spinSlowly {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes spinSlowlyReverse {
+  0% { transform: rotate(360deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* 1. Dois grandes brilhos radiais verde-neon (parallax isolado) */
+.hero-glows-parallax-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hero-ambient-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(140px);
+  pointer-events: none;
+  will-change: transform, opacity;
+  mix-blend-mode: screen;
+}
+
+.hero-glow-primary {
+  top: -10%;
+  left: -5%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(182, 255, 59, 1) 0%, transparent 60%);
+  opacity: 0.25;
+  animation: glowPulsePrimary 12s ease-in-out infinite alternate;
+}
+
+.hero-glow-secondary {
+  bottom: 20%;
+  right: 15%;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(182, 255, 59, 1) 0%, transparent 60%);
+  opacity: 0.20;
+  animation: glowPulseSecondary 15s ease-in-out infinite alternate;
+}
+
+@keyframes glowPulsePrimary {
+  0% { transform: scale(1) translate(0, 0); opacity: 0.22; }
+  100% { transform: scale(1.1) translate(20px, 30px); opacity: 0.30; }
+}
+
+@keyframes glowPulseSecondary {
+  0% { transform: scale(1) translate(0, 0); opacity: 0.18; }
+  100% { transform: scale(1.2) translate(-30px, -20px); opacity: 0.28; }
+}
+
+/* 4. Linha de varredura horizontal */
+.hero-scan-line {
   position: absolute;
   left: 0;
   width: 100%;
-  height: 120px;
-  background: linear-gradient(to bottom, transparent, rgba(182, 255, 59, 0.012), transparent);
+  height: 2px;
+  background: rgba(182, 255, 59, 0.8);
+  box-shadow: 0 0 10px 2px rgba(182, 255, 59, 0.2);
+  filter: blur(1px);
+  opacity: 0.25;
   pointer-events: none;
-  user-select: none;
-  animation: scanline 15s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-  opacity: 0.8;
+  will-change: transform;
+  animation: scanSweep 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
-@keyframes scanline {
-  0% { top: -120px; }
-  35%, 100% { top: 100%; }
-}
-
-.hero-particles {
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(rgba(182, 255, 59, 0.05) 1px, transparent 1px);
-  background-size: 40px 40px;
-  opacity: 0.5;
-  pointer-events: none;
-  user-select: none;
-  animation: particlesMove 80s linear infinite;
-}
-
-@keyframes particlesMove {
-  0% { background-position: 0 0; }
-  100% { background-position: 40px 80px; }
+@keyframes scanSweep {
+  0% { transform: translateY(-100px); opacity: 0; }
+  10% { opacity: 0.25; }
+  90% { opacity: 0.25; }
+  100% { transform: translateY(100vh); opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-grid,
-  .hero-glow-one,
-  .hero-glow-two,
-  .hero-scanline,
-  .hero-particles {
+  .hero-data-network,
+  .hero-tech-circle-one,
+  .hero-tech-circle-two,
+  .hero-tech-circle-three,
+  .hero-glow-primary,
+  .hero-glow-secondary,
+  .hero-scan-line {
     animation: none !important;
   }
 }

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 
-export const Hero: React.FC = () => {
+const HeroBackgroundEffects: React.FC = () => {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
@@ -14,8 +14,8 @@ export const Hero: React.FC = () => {
 
     const handleMouseMove = (e: MouseEvent) => {
       const { clientX, clientY } = e;
-      const x = (clientX - window.innerWidth / 2) / 35;
-      const y = (clientY - window.innerHeight / 2) / 35;
+      const x = (clientX / window.innerWidth - 0.5) * 24; 
+      const y = (clientY / window.innerHeight - 0.5) * 24;
       setMousePos({ x, y });
     };
 
@@ -24,25 +24,34 @@ export const Hero: React.FC = () => {
   }, []);
 
   return (
-    <section className="relative min-h-screen flex items-center pt-28 pb-20 overflow-hidden z-10 border-b border-grid-line">
-      {/* Decorative background horizontal axis line */}
-      <div className="absolute top-[40%] left-0 w-full h-[1px] bg-grid-line z-[2]"></div>
-
-      {/* Background Animated & Parallax Tech Effects */}
+    <div className="hero-background-effects" aria-hidden="true">
+      <div className="hero-grid" />
+      <div className="hero-data-network" />
+      <div className="hero-tech-circle hero-tech-circle-one" />
+      <div className="hero-tech-circle hero-tech-circle-two" />
+      <div className="hero-tech-circle hero-tech-circle-three" />
       <div 
-        className="hero-background-effects" 
-        aria-hidden="true"
+        className="hero-glows-parallax-container"
         style={{
           transform: `translate(${mousePos.x}px, ${mousePos.y}px)`,
-          transition: "transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+          transition: "transform 0.1s linear"
         }}
       >
-        <div className="hero-grid" />
-        <span className="hero-glow hero-glow-one" />
-        <span className="hero-glow hero-glow-two" />
-        <span className="hero-scanline" />
-        <span className="hero-particles" />
+        <div className="hero-ambient-glow hero-glow-primary" />
+        <div className="hero-ambient-glow hero-glow-secondary" />
       </div>
+      <div className="hero-scan-line" />
+    </div>
+  );
+};
+
+export const Hero: React.FC = () => {
+  return (
+    <section className="relative min-h-screen flex items-center pt-28 pb-20 overflow-hidden z-10 border-b border-grid-line">
+      <HeroBackgroundEffects />
+      
+      {/* Decorative background horizontal axis line */}
+      <div className="absolute top-[40%] left-0 w-full h-[1px] bg-grid-line z-[2]"></div>
 
       <div className="max-w-7xl mx-auto px-4 md:px-8 w-full relative z-[3]">
         {/* Centered layout wrapper */}
