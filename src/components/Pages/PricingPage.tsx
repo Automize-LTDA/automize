@@ -21,21 +21,21 @@ import {
   Loader2
 } from "lucide-react";
 
-const EMOJIS = {
-  robo: "\u{1F916}",         // 🤖
-  projeto: "\u{1F4CB}",      // 📋
-  secoes: "\u{1F4D1}",       // 📑
-  integracao: "\u{1F517}",   // 🔗
-  urgente: "\u{26A1}\u{FE0F}", // ⚡️
-  suporte: "\u{1F6E0}\u{FE0F}", // 🛠️
-  dinheiro: "\u{1F4B0}",     // 💰
-  calendario: "\u{1F4C5}",   // 📅
-  lampada: "\u{1F4A1}",      // 💡
-  usuario: "\u{1F464}",      // 👤
-  empresa: "\u{1F3E2}",      // 🏢
-  email: "\u{1F4E7}",        // 📧
-  telefone: "\u{1F4F1}",     // 📱
-  balao: "\u{1F4AC}",        // 💬
+const icons = {
+  robot: String.fromCodePoint(0x1f916),
+  project: String.fromCodePoint(0x1f4cb),
+  sections: String.fromCodePoint(0x1f4d1),
+  integration: String.fromCodePoint(0x1f517),
+  fastTrack: String.fromCodePoint(0x26a1, 0xfe0f),
+  support: String.fromCodePoint(0x1f6e0, 0xfe0f),
+  money: String.fromCodePoint(0x1f4b0),
+  deadline: String.fromCodePoint(0x23f3),
+  calendar: String.fromCodePoint(0x1f4c5),
+  user: String.fromCodePoint(0x1f464),
+  building: String.fromCodePoint(0x1f3e2),
+  email: String.fromCodePoint(0x1f4e7),
+  phone: String.fromCodePoint(0x1f4f1),
+  chat: String.fromCodePoint(0x1f4ac),
 };
 
 const formatWhatsApp = (value: string) => {
@@ -315,7 +315,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({ onBackToHome }) => {
 
     if (formState.nome) {
       lines.push(
-        `${EMOJIS.usuario} *DADOS DO LEAD:*`,
+        `${icons.user} *DADOS DO LEAD:*`,
         `• *Nome:* ${formState.nome}`,
         `• *Empresa:* ${formState.empresa || "Não informada"}`,
         `• *E-mail:* ${formState.email}`,
@@ -325,27 +325,33 @@ export const PricingPage: React.FC<PricingPageProps> = ({ onBackToHome }) => {
     }
 
     lines.push(
-      `${EMOJIS.robo} *AUTOMIZE CHATBOT — RESUMO DE ORÇAMENTO* ${EMOJIS.robo}`,
+      `${icons.robot} *AUTOMIZE CHATBOT — RESUMO DE ORÇAMENTO* ${icons.robot}`,
       "",
       "━━━━━━━━━━━━━━━━━━━━",
       "",
-      `${EMOJIS.projeto} *Tipo de Projeto:* ${activeType.title}`,
-      `${EMOJIS.secoes} *Quantidade de ${activeType.labelPages}:* ${pagesCount}`,
-      `${EMOJIS.integracao} *Integrações:* ${integrationsText}`,
-      `${EMOJIS.urgente} *Fast Track (Urgente):* ${isUrgent ? `Sim ${EMOJIS.urgente} (Taxa +25% | Entrega 30% mais rápida)` : "Não — Prazo padrão"}`,
-      `${EMOJIS.suporte} *Suporte Mensal:* ${supportName} (R$ ${monthlyPrice}/mês)`,
+      `${icons.project} *Tipo de Projeto:* ${activeType.title}`,
+      `${icons.sections} *Quantidade de ${activeType.labelPages}:* ${pagesCount}`,
+      `${icons.integration} *Integrações:* ${integrationsText}`,
+      `${icons.fastTrack} *Fast Track (Urgente):* ${isUrgent ? `Sim ${icons.fastTrack} (Taxa +25% | Entrega 30% mais rápida)` : "Não — Prazo padrão"}`,
+      `${icons.support} *Suporte Mensal:* ${supportName} (R$ ${monthlyPrice}/mês)`,
       "",
       "━━━━━━━━━━━━━━━━━━━━",
       "",
-      `${EMOJIS.dinheiro} *Setup Estimado:* R$ ${setupPrice.toLocaleString("pt-BR")}`,
-      `${EMOJIS.calendario} *Prazo Estimado:* ~${timelineDays} dias úteis`,
+      `${icons.money} *Setup Estimado:* R$ ${setupPrice.toLocaleString("pt-BR")}`,
+      `${icons.deadline} *Prazo Estimado:* ~${timelineDays} dias úteis`,
       "",
       "━━━━━━━━━━━━━━━━━━━━",
       "",
-      `${EMOJIS.lampada} *Simulado em:* ${new Date().toLocaleDateString("pt-BR")}`
+      `${icons.calendar} *Simulado em:* ${new Date().toLocaleDateString("pt-BR")}`
     );
 
     const mensagem = lines.join("\n");
+
+    // Detecta se a mensagem já está corrompida.
+    if (mensagem.includes("\uFFFD")) {
+      console.error("A mensagem contém caracteres corrompidos:", mensagem);
+      return;
+    }
 
     const url = new URL("https://wa.me/5581999374666");
     url.searchParams.set("text", mensagem);

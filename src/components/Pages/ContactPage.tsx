@@ -5,21 +5,21 @@ interface ContactPageProps {
   onBackToHome: () => void;
 }
 
-const EMOJIS = {
-  robo: "\u{1F916}",         // 🤖
-  projeto: "\u{1F4CB}",      // 📋
-  secoes: "\u{1F4D1}",       // 📑
-  integracao: "\u{1F517}",   // 🔗
-  urgente: "\u{26A1}\u{FE0F}", // ⚡️
-  suporte: "\u{1F6E0}\u{FE0F}", // 🛠️
-  dinheiro: "\u{1F4B0}",     // 💰
-  calendario: "\u{1F4C5}",   // 📅
-  lampada: "\u{1F4A1}",      // 💡
-  usuario: "\u{1F464}",      // 👤
-  empresa: "\u{1F3E2}",      // 🏢
-  email: "\u{1F4E7}",        // 📧
-  telefone: "\u{1F4F1}",     // 📱
-  balao: "\u{1F4AC}",        // 💬
+const icons = {
+  robot: String.fromCodePoint(0x1f916),
+  project: String.fromCodePoint(0x1f4cb),
+  sections: String.fromCodePoint(0x1f4d1),
+  integration: String.fromCodePoint(0x1f517),
+  fastTrack: String.fromCodePoint(0x26a1, 0xfe0f),
+  support: String.fromCodePoint(0x1f6e0, 0xfe0f),
+  money: String.fromCodePoint(0x1f4b0),
+  deadline: String.fromCodePoint(0x23f3),
+  calendar: String.fromCodePoint(0x1f4c5),
+  user: String.fromCodePoint(0x1f464),
+  building: String.fromCodePoint(0x1f3e2),
+  email: String.fromCodePoint(0x1f4e7),
+  phone: String.fromCodePoint(0x1f4f1),
+  chat: String.fromCodePoint(0x1f4ac),
 };
 
 const formatWhatsApp = (value: string) => {
@@ -64,26 +64,32 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onBackToHome }) => {
       setStatus("success");
 
       const lines: string[] = [
-        `${EMOJIS.robo} *AUTOMIZE CHATBOT — NOVO CONTATO* ${EMOJIS.robo}`,
+        `${icons.robot} *AUTOMIZE CHATBOT — NOVO CONTATO* ${icons.robot}`,
         "",
         "━━━━━━━━━━━━━━━━━━━━",
         "",
-        `${EMOJIS.usuario} *Nome:* ${formState.nome}`,
-        `${EMOJIS.empresa} *Empresa:* ${formState.empresa || "Não informada"}`,
-        `${EMOJIS.email} *E-mail:* ${formState.email}`,
-        `${EMOJIS.telefone} *WhatsApp:* ${formState.whatsapp}`,
+        `${icons.user} *Nome:* ${formState.nome}`,
+        `${icons.building} *Empresa:* ${formState.empresa || "Não informada"}`,
+        `${icons.email} *E-mail:* ${formState.email}`,
+        `${icons.phone} *WhatsApp:* ${formState.whatsapp}`,
         "",
         "━━━━━━━━━━━━━━━━━━━━",
         "",
-        `${EMOJIS.balao} *Mensagem/Escopo:*`,
+        `${icons.chat} *Mensagem/Escopo:*`,
         `"${formState.descricao}"`,
         "",
         "━━━━━━━━━━━━━━━━━━━━",
         "",
-        `${EMOJIS.lampada} *Enviado em:* ${new Date().toLocaleDateString("pt-BR")}`
+        `${icons.calendar} *Enviado em:* ${new Date().toLocaleDateString("pt-BR")}`
       ];
 
       const mensagem = lines.join("\n");
+
+      // Detecta se a mensagem já está corrompida.
+      if (mensagem.includes("\uFFFD")) {
+        console.error("A mensagem contém caracteres corrompidos:", mensagem);
+        return;
+      }
 
       const url = new URL("https://wa.me/5581999374666");
       url.searchParams.set("text", mensagem);
