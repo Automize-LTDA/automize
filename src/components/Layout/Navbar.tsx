@@ -34,7 +34,7 @@ export const Navbar: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between">
           {/* Brand Logo */}
           <a href="#" className="flex items-center gap-2 group focus:outline-none">
-            <img src="/logo.png" alt="Automize" className="h-8 w-auto object-contain" />
+            <img src="/logo.png" alt="Automize" className="h-10 md:h-12 w-auto object-contain" />
           </a>
 
           {/* Desktop Navigation */}
