@@ -3,7 +3,7 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 
 export const Hero: React.FC = () => {
   return (
-    <section className="relative min-h-screen flex items-center pt-28 pb-20 overflow-hidden z-10 border-b border-grid-line hero">
+    <section className="relative min-h-screen flex items-center pt-28 pb-20 overflow-hidden z-10 border-b border-grid-line hero isolate">
       <div className="hero-background-effects" aria-hidden="true">
         <div className="hero-grid" />
         <div className="hero-glow hero-glow-one" />
